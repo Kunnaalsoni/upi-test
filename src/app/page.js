@@ -185,25 +185,8 @@ export default function Home() {
             Pay now
           </button>
 
-          <button
-            onClick={async () => {
-              const link = currentHref();
-              await navigator.clipboard.writeText(link);
-              alert("Link copied!");
-            }}
-            className="rounded-full border border-neutral-300 dark:border-neutral-700 px-5 h-10 sm:h-12 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
-          >
-            Copy link
-          </button>
         </div>
 
-        {/* Soft fallback (no QR) */}
-        {fallbackMsg && (
-          <div className="text-xs text-neutral-500 mt-2">
-            {fallbackMsg}
-            <div className="mt-1 break-all">{buildUpiUri()}</div>
-          </div>
-        )}
       </main>
     </div>
   );
