@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function Home() {
   
@@ -14,59 +14,13 @@ export default function Home() {
     () => "ORD-" + Math.random().toString(36).slice(2, 8).toUpperCase()
   );
   const [fallbackMsg, setFallbackMsg] = useState("");
-  const [devtoolsOpen, setDevtoolsOpen] = useState(false);
   const note = `ONLINE-PAY ${orderRef}`;
 
   const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-  // --- Devtools deterrent ---
-  useEffect(() => {
-    const onContext = (e) => e.preventDefault();
-    const onKey = (e) => {
-      if (e.key === "F12") { e.preventDefault(); e.stopPropagation(); }
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) {
-        e.preventDefault(); e.stopPropagation();
-      }
-      if ((e.ctrlKey || e.metaKey) && ["U","S"].includes(e.key.toUpperCase())) {
-        e.preventDefault(); e.stopPropagation();
-      }
-    };
-    document.addEventListener("contextmenu", onContext);
-    document.addEventListener("keydown", onKey, true);
-
-    const threshold = 160;
-    const detect = () => {
-      const w = window.outerWidth - window.innerWidth;
-      const h = window.outerHeight - window.innerHeight;
-      setDevtoolsOpen(w > threshold || h > threshold);
-    };
-    const resizeHandler = () => detect();
-    window.addEventListener("resize", resizeHandler);
-
-    const probe = {};
-    let triggered = false;
-    Object.defineProperty(probe, "id", {
-      get() { triggered = true; setDevtoolsOpen(true); return "blocked"; },
-    });
-    const interval = setInterval(() => {
-      triggered = false;
-      // eslint-disable-next-line no-console
-      console.log("%c", probe);
-      if (!triggered) detect();
-    }, 1200);
-
-    detect();
-
-    return () => {
-      document.removeEventListener("contextmenu", onContext);
-      document.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("resize", resizeHandler);
-      clearInterval(interval);
-    };
-  }, []);
-  // --- end deterrent ---
+  // Developer tools deterrent removed to allow operation in dev settings
 
   const sanitizeAmount = (v) => {
     const cleaned = v.replace(/[^\d.]/g, "");
@@ -103,10 +57,6 @@ export default function Home() {
 
   const handlePay = () => {
     setFallbackMsg("");
-    if (devtoolsOpen) {
-      alert("Please close Developer Tools to continue.");
-      return;
-    }
     const value = Number(amount);
     if (!value || value <= 0) {
       alert("Enter a valid amount (> 0)");
