@@ -4,11 +4,11 @@ import { useState } from "react";
 export default function Home() {
   
   // ---- YOUR DETAILS ----
-  const VPA = "yajan.2323@okicici";
+  const VPA = "paytm.s1kctrh@pty";
   const PAYEE_NAME = "Guru Trading";
   // ----------------------
 
-  const [amount, setAmount] = useState("100.00");
+  const [amount, setAmount] = useState("1000.00");
   const [app, setApp] = useState("any"); // any | gpay | phonepe | paytm
   const [orderRef] = useState(
     () => "ORD-" + Math.random().toString(36).slice(2, 8).toUpperCase()
@@ -98,9 +98,10 @@ export default function Home() {
               className="w-full rounded-xl border border-neutral-300 dark:border-neutral-700 bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-neutral-400"
             />
             <div className="flex gap-2">
-              <button onClick={() => setPreset(50)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹50</button>
-              <button onClick={() => setPreset(100)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹100</button>
               <button onClick={() => setPreset(500)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹500</button>
+              <button onClick={() => setPreset(1000)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹1000</button>
+              <button onClick={() => setPreset(2000)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹2000</button>
+              <button onClick={() => setPreset(5000)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹5000</button>
             </div>
           </div>
 
@@ -111,7 +112,7 @@ export default function Home() {
           <label className="block text-sm mb-2">Choose app</label>
           <div className="flex flex-wrap gap-2">
             {[
-              { key: "any", label: "Any UPI (chooser)" },
+              { key: "any", label: "Whatsapp Pay (or choose)" },
               { key: "gpay", label: "Google Pay" },
               { key: "phonepe", label: "PhonePe" },
               { key: "paytm", label: "Paytm" },
@@ -142,7 +143,7 @@ export default function Home() {
             Pay now
           </button>
 
-          <button
+          {/* <button
             onClick={async () => {
               const link = currentHref();
               await navigator.clipboard.writeText(link);
@@ -151,7 +152,7 @@ export default function Home() {
             className="rounded-full border border-neutral-300 dark:border-neutral-700 px-5 h-10 sm:h-12 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
           >
             Copy link
-          </button>
+          </button> */}
         </div>
 
 
