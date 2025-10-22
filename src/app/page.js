@@ -28,18 +28,12 @@ export default function Home() {
     return d ? `${i.slice(0, 9)}.${d.slice(0, 2)}` : i.slice(0, 9);
   };
 
-  const buildUpiUri = () => {
+  const buildUpiParams = () => {
     const am = Number(amount || 0).toFixed(2);
-    const params = new URLSearchParams({
-      pa: VPA,
-      pn: PAYEE_NAME,
-      am,
-      cu: "INR",
-      tn: note,
-      tr: orderRef,
-    });
-    return `upi://pay?${params.toString()}`;
+    return new URLSearchParams({ pa: VPA, pn: PAYEE_NAME, am, cu: "INR", tn: note, tr: orderRef });
   };
+
+  const buildUpiUri = () => `upi://pay?${buildUpiParams().toString()}`;
 
   const buildIntentFor = (pkg) =>
     `intent://${buildUpiUri().replace("upi://", "")}#Intent;scheme=upi;package=${pkg};end`;
@@ -49,9 +43,14 @@ export default function Home() {
       if (app === "gpay") return buildIntentFor("com.google.android.apps.nbu.paisa.user");
       if (app === "phonepe") return buildIntentFor("com.phonepe.app");
       if (app === "paytm") return buildIntentFor("net.one97.paytm");
-      return buildUpiUri(); // Android chooser
+      return buildUpiUri();
     }
-    // iOS & others → plain upi:// (Safari prompts if a UPI app is installed)
+    const qs = buildUpiParams().toString();
+    if (isIOS) {
+      if (app === "gpay") return `gpay://upi/pay?${qs}`;
+      if (app === "phonepe") return `phonepe://upi/pay?${qs}`;
+      if (app === "paytm") return `paytmmp://pay?${qs}`;
+    }
     return buildUpiUri();
   };
 
@@ -88,7 +87,7 @@ export default function Home() {
         {/* Amount */}
         <div className="w-full">
           <label className="block text-sm mb-2">Amount (INR)</label>
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3">
             <input
               inputMode="decimal"
               value={amount}
@@ -97,7 +96,7 @@ export default function Home() {
               placeholder="0.00"
               className="w-full rounded-xl border border-neutral-300 dark:border-neutral-700 bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-neutral-400"
             />
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button onClick={() => setPreset(500)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹500</button>
               <button onClick={() => setPreset(1000)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹1000</button>
               <button onClick={() => setPreset(2000)} className="rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">₹2000</button>
